@@ -24,9 +24,11 @@ _LAYOUT = json.load(open(os.path.join(os.path.dirname(__file__), "layout.json"))
 class PixelDisplay:
     """Connect to the screen and push 32x32 RGB frames."""
 
-    def __init__(self, layout=_LAYOUT):
+    def __init__(self, layout=_LAYOUT, brightness=100, rotation=0):
         self.layout = layout
         self.dev = None
+        self.brightness = brightness   # 0..100, host-side scale (device has no brightness cmd)
+        self.rotation = rotation        # 0/90/180/270, host-side rotate
         # precompute: led_index(0-based) -> grid cell (for fast image->stream)
         self.cell_of_led = [0] * NLED
         for cell, lamp in enumerate(layout):
@@ -85,10 +87,14 @@ class PixelDisplay:
         self.send_stream(self._stream_from_grid(pixels))
 
     def send_array(self, arr):
-        """arr: numpy (32, 32, 3) uint8 (row-major). Vectorized fast path."""
+        """arr: numpy (32, 32, 3) uint8 (row-major). Applies rotation+brightness."""
         import numpy as np
-        flat = np.asarray(arr, dtype=np.uint8).reshape(-1, 3)
-        stream = flat[self.cell_of_led]            # (556, 3) in LED index order
+        a = np.asarray(arr, dtype=np.uint8)
+        if self.rotation % 360:
+            a = np.rot90(a, k=(self.rotation // 90) % 4)
+        if self.brightness != 100:
+            a = (a.astype(np.uint16) * max(0, min(100, self.brightness)) // 100).astype(np.uint8)
+        stream = a.reshape(-1, 3)[self.cell_of_led]   # (556, 3) in LED index order
         self.send_stream(stream.tobytes())
 
     def send_canvas(self, canvas):

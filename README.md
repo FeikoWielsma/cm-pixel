@@ -37,7 +37,9 @@ cm-pixel anim plasma             # procedural animation
 cm-pixel anim fire --speed 1.5
 cm-pixel list                    # list animations
 ```
-Common flags: `--fps`, `--duration`, `--mask` (blank pixels outside the hexagon), `--keep`.
+Common flags: `--fps`, `--duration`, `--mask` (blank pixels outside the hexagon), `--keep`,
+`--brightness 0-100`, `--rotate 0|90|180|270`. Brightness and rotation are applied in software
+(the device has no command for them); 180° is exact, 90/270 clip slightly at the hexagon vertices.
 
 Animations: `plasma rainbow swirl ripple breathe sparkle fire starfield`.
 
@@ -69,8 +71,7 @@ A frame is 28 HID output reports of 64 bytes: `80 DD <pkt:u16> + 60 data`, conca
 Full details and the LED layout map are in [`PROTOCOL.md`](PROTOCOL.md) and `cmpixel/layout.json`.
 
 ## Status
-v0.1 — drawing, text, GIF, procedural animations. Not yet: brightness/rotation commands
-(documented but not implemented — easy to add from a follow-up capture).
+v0.1 — drawing, text, GIF, procedural animations, software brightness & rotation.
 
 ## Disclaimer
 Unofficial, not affiliated with Cooler Master. Use at your own risk; touches only the

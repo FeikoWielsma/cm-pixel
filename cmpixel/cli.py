@@ -25,6 +25,8 @@ def _common(p):
     p.add_argument("--duration", type=float, default=None, help="seconds to run, then stop")
     p.add_argument("--mask", action="store_true", help="zero pixels outside the hexagon")
     p.add_argument("--keep", action="store_true", help="don't clear the screen on exit")
+    p.add_argument("--brightness", type=int, default=100, help="0-100 (host-side scale)")
+    p.add_argument("--rotate", type=int, choices=[0, 90, 180, 270], default=0, help="rotate degrees")
 
 
 def build_parser():
@@ -68,7 +70,8 @@ def main(argv=None):
         print("animations:", ", ".join(ANIMATIONS))
         return 0
 
-    with PixelDisplay() as d:
+    with PixelDisplay(brightness=getattr(args, "brightness", 100),
+                      rotation=getattr(args, "rotate", 0)) as d:
         clear = not getattr(args, "keep", False)
         mask = getattr(args, "mask", False)
         dur = getattr(args, "duration", None)

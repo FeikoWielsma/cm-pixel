@@ -47,8 +47,15 @@ GET_REPORT (0xA1/0x01) status reads also occur (TLV blob, report id ~0x14).
 or iface-0 keepalive is required.** When the CM software exits, the device drops to an
 autonomous "offline/screensaver" mode; the first streamed frame takes over the panel.
 
-Still optional / not yet captured: brightness (0–100) and rotation (0/90/180/270) set commands
-(iface-0 SET_REPORT). Capture later by recording BEFORE an Off→Image transition if we want them.
+**Brightness & rotation are HOST-SIDE (confirmed by capture 160817):** dragging the brightness
+slider scales the streamed RGB values (max 232→185→122→81→32→…→232) with no distinct wire
+command; rotation likewise just re-orients the pixel data before streaming. So there is **no
+device brightness/rotation command** — both are implemented in software (`cmpixel` does this:
+`np.rot90` + linear RGB scale). The hexagon is not 90°-symmetric, so 90/270 clip at the vertices
+(same as the official app); 180° is exact.
+
+Steady-state command channel (iface 0 SET_REPORT) only carries keepalives: report id 0x02 `02 03`,
+id 0x16 `16 01`, plus occasional id 0x15 `15 00/15 01` (UI/state ping). None needed to display.
 
 ## Files
 - `re/lamp_layout_32x32.json` — 1024 ints, 0 = no LED, else 1..556 LED index (row-major, w=32)
