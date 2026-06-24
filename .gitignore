@@ -1,0 +1,24 @@
+# RE working dir: contains extracted CM proprietary code, binary strings, and
+# personal USB captures — NOT for distribution. Keep protocol findings in PROTOCOL.md.
+/re/
+/asar-listing.txt
+/re_extract.js
+node_modules/
+package.json
+package-lock.json
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# os
+Thumbs.db
+.DS_Store
+
+# user pixel-editor projects
+*.cmpix
