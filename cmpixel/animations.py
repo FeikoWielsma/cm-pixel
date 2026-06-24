@@ -6,6 +6,7 @@ Frames are full-grid; the hexagon mask is applied by the player/device anyway.
 import numpy as np
 
 from .canvas import GRID_W, GRID_H, MASK
+from .rubik import rubik
 
 _Y, _X = np.mgrid[0:GRID_H, 0:GRID_W].astype(np.float32)
 _CX, _CY = (GRID_W - 1) / 2.0, (GRID_H - 1) / 2.0
@@ -332,4 +333,5 @@ ANIMATIONS = {
     "bounce": bounce,
     "interference": interference,
     "twinkle": twinkle,
+    "rubik": rubik,
 }
