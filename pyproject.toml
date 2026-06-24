@@ -9,7 +9,7 @@ description = "Open-source driver for the Cooler Master MasterLiquid Atmos II Pi
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
-authors = [{ name = "Feiko", email = "feiko.w@gmail.com" }]
+authors = [{ name = "Feiko Wielsma", email = "feiko.w@gmail.com" }]
 keywords = ["cooler-master", "atmos", "pixel", "led", "hid", "aio"]
 classifiers = [
     "License :: OSI Approved :: MIT License",
@@ -23,8 +23,9 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/feiko/cm-pixel"
-Source = "https://github.com/feiko/cm-pixel"
+Homepage = "https://github.com/FeikoWielsma/cm-pixel"
+Source = "https://github.com/FeikoWielsma/cm-pixel"
+Issues = "https://github.com/FeikoWielsma/cm-pixel/issues"
 
 [project.scripts]
 cm-pixel = "cmpixel.cli:main"
